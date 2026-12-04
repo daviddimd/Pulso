@@ -51,7 +51,7 @@ export function DestinationsField({
                 autoComplete="off"
                 placeholder="Calle, número y comuna"
               />
-              <input type="hidden" name="activity" value={stop.activity} />
+              <input type="hidden" name="stopActivity" value={stop.activity} />
               {stop.activity && <small>Tarea: {stop.activity}</small>}
             </label>
             {stops.length > 1 && (

@@ -99,7 +99,7 @@ export function ServiceCard({
       if (text(f, "km")) body.odometerKm = Number(text(f, "km"));
     }
     if (edit.command === "address") {
-      const activities = f.getAll("activity").map(String);
+      const activities = f.getAll("stopActivity").map(String);
       body.destinations = f
         .getAll("address")
         .map((address, i) => ({ address: String(address), activity: activities[i] || null }));
