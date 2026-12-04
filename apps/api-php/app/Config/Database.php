@@ -10,8 +10,22 @@ class Database extends Config
     {
         parent::__construct();
         if (getenv('PULSO_INTEGRATION') === '1') {
-            if (ENVIRONMENT === 'production') throw new \RuntimeException('Integration tests cannot run in production');
+            if (ENVIRONMENT === 'production') {
+                throw new \RuntimeException('Integration tests cannot run in production');
+            }
             $this->default['database'] = 'pulso_test';
+        }
+        if (filter_var(getenv('PULSO_DB_SSL') ?: '', FILTER_VALIDATE_BOOLEAN)) {
+            $ca = getenv('PULSO_DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt';
+            $verify = getenv('PULSO_DB_SSL_VERIFY');
+            $encrypt = [
+                'ssl_verify' =>
+                    $verify === false ? true : filter_var($verify, FILTER_VALIDATE_BOOLEAN),
+            ];
+            if (is_file($ca)) {
+                $encrypt['ssl_ca'] = $ca;
+            }
+            $this->default['encrypt'] = $encrypt;
         }
     }
     public string $filesPath = APPPATH . 'Database' . DIRECTORY_SEPARATOR;
